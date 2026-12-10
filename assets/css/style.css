@@ -1,4 +1,4 @@
-﻿/* ================================================================
+/* ================================================================
    VDH Portfolio — Style.css
    Theme: Editorial · Refined · Data-Engineering
    Fonts: Fraunces (display) · Plus Jakarta Sans (body) · JetBrains Mono (code)
@@ -1426,4 +1426,124 @@ main, section[id], h2[id], h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px)
 @media (max-width: 900px) {
   .diagram-scroll svg[role="img"] { min-width: 920px; }
   .diagram-help { display: block; margin-top: 10px; color: var(--ink-soft); }
+}
+
+/* Self-study collection page components */
+.study-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--teal-text);
+  background: var(--teal-light);
+  border: 1px solid rgba(29,158,117,.25);
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+  margin: 24px 0 28px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--cream-3);
+  border-radius: var(--r-sm);
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.kpi-sub {
+  font-size: .78rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 22px 0 26px;
+  border: 1px solid var(--cream-3);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.data-table {
+  display: table !important;
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  font-size: .86rem;
+  text-align: left;
+}
+.data-table th {
+  background: var(--cream-2);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--cream-3);
+  white-space: nowrap;
+}
+.data-table td {
+  color: var(--ink-mid);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--cream-3);
+  vertical-align: top;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.data-table th.num, .data-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 26px;
+}
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--cream-3);
+  border-radius: var(--r-sm);
+  padding: 18px 20px;
+}
+.insight-card h3 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.insight-card p {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.65;
+  color: var(--ink-mid);
+}
+@media (max-width: 760px) {
+  .insight-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
