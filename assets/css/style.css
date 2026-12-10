@@ -1447,18 +1447,20 @@ main, section[id], h2[id], h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px)
 }
 .kpi-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 24px 0 28px;
 }
 .kpi-card {
   background: var(--surface);
   border: 1px solid var(--cream-3);
+  border-top: 2px solid var(--gold);
   border-radius: var(--r-sm);
   padding: 16px 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 .kpi-label {
   font-family: var(--font-mono);
@@ -1478,6 +1480,100 @@ main, section[id], h2[id], h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px)
   font-size: .78rem;
   color: var(--ink-soft);
   line-height: 1.45;
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 28px;
+}
+.workflow-card {
+  background: var(--surface);
+  border: 1px solid var(--cream-3);
+  border-radius: var(--r-sm);
+  padding: 20px;
+  min-width: 0;
+  transition: box-shadow .2s var(--ease), border-color .2s var(--ease);
+}
+.workflow-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--cream-2);
+}
+.workflow-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: var(--gold-light);
+  color: var(--gold-text);
+  border: 1px solid rgba(201,151,58,.3);
+  flex-shrink: 0;
+}
+.workflow-card h3 {
+  display: block;
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.workflow-card p {
+  margin: 0;
+  font-size: .86rem;
+  line-height: 1.65;
+  color: var(--ink-mid);
+}
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.unit-card {
+  background: var(--surface);
+  border: 1px solid var(--cream-3);
+  border-radius: var(--r-sm);
+  padding: 16px;
+  min-width: 0;
+}
+.unit-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.unit-symbol {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-text);
+  line-height: 1;
+}
+.unit-power {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--ink-soft);
+}
+.unit-card h3 {
+  display: block;
+  font-size: .95rem;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.unit-card p {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 .table-scroll {
   width: 100%;
@@ -1510,6 +1606,9 @@ main, section[id], h2[id], h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px)
   border-bottom: 1px solid var(--cream-3);
   vertical-align: top;
 }
+.data-table tbody tr:nth-child(even) {
+  background: var(--cream);
+}
 .data-table tbody tr:last-child td {
   border-bottom: 0;
 }
@@ -1518,6 +1617,38 @@ main, section[id], h2[id], h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px)
   font-family: var(--font-mono);
   font-size: .82rem;
   white-space: nowrap;
+}
+.data-table tbody tr.row-highlight td:first-child {
+  box-shadow: inset 3px 0 0 var(--teal);
+}
+.tbl-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.tbl-pill.crm {
+  background: var(--teal-light);
+  color: var(--teal-text);
+  border: 1px solid rgba(29,158,117,.2);
+}
+.tbl-pill.paid {
+  background: var(--blue-light);
+  color: var(--blue);
+  border: 1px solid rgba(37,97,168,.2);
+}
+.tbl-pill.p1 {
+  background: var(--gold-light);
+  color: var(--gold-text);
+  border: 1px solid rgba(201,151,58,.3);
+}
+.tbl-pill.p2 {
+  background: var(--cream-2);
+  color: var(--ink);
+  border: 1px solid var(--cream-3);
 }
 .insight-grid {
   display: grid;
@@ -1532,6 +1663,7 @@ main, section[id], h2[id], h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px)
   padding: 18px 20px;
 }
 .insight-card h3 {
+  display: block;
   font-size: 1rem;
   margin: 0 0 8px;
   color: var(--ink);
@@ -1543,7 +1675,32 @@ main, section[id], h2[id], h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px)
   color: var(--ink-mid);
 }
 @media (max-width: 760px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .unit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .insight-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+@media (max-width: 640px) {
+  .workflow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .kpi-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 440px) {
+  .unit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.callout strong ~ strong {
+  display: inline;
+  margin-bottom: 0;
 }
