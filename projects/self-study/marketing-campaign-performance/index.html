@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml" />
+  <meta name="color-scheme" content="light dark" />
+  <script src="../../../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../../../assets/css/fonts.css" />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+  <script src="../../../assets/js/main.js"></script>
+  
+<!-- site:seo start -->
+  <title>01. Marketing Campaign Performance | Self-Study | Vu Duc Hoang</title>
+  <meta name="description" content="Self-Study 01: End-to-end analysis of 500 marketing campaigns using Python, T-SQL (20 diagnostic queries), and a 3-page Power BI Balanced Scorecard." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Vu Duc Hoang Portfolio" />
+  <meta property="og:title" content="01. Marketing Campaign Performance | Self-Study | Vu Duc Hoang" />
+  <meta property="og:description" content="Self-Study 01: End-to-end analysis of 500 marketing campaigns using Python, T-SQL (20 diagnostic queries), and a 3-page Power BI Balanced Scorecard." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="01. Marketing Campaign Performance | Self-Study | Vu Duc Hoang" />
+  <meta name="twitter:description" content="Self-Study 01: End-to-end analysis of 500 marketing campaigns using Python, T-SQL (20 diagnostic queries), and a 3-page Power BI Balanced Scorecard." />
+  <link rel="canonical" href="https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/" />
+  <meta property="og:url" content="https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/" />
+  <meta property="og:image" content="https://vdh-hoangdata.github.io/vdh-portfolio/assets/images/social/self-study-marketing-campaign.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Study 01 preview: Marketing Campaign Performance Power BI BSC dashboard." />
+  <meta name="twitter:image" content="https://vdh-hoangdata.github.io/vdh-portfolio/assets/images/social/self-study-marketing-campaign.png" />
+  <meta name="twitter:image:alt" content="Study 01 preview: Marketing Campaign Performance Power BI BSC dashboard." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Vu Duc Hoang","sameAs":["https://github.com/vdh-hoangdata","https://www.linkedin.com/in/duc-hoang-vu-data/"],"@id":"https://vdh-hoangdata.github.io/vdh-portfolio/#person","url":"https://vdh-hoangdata.github.io/vdh-portfolio/"},{"@type":"WebSite","name":"Vu Duc Hoang Portfolio","inLanguage":"en","@id":"https://vdh-hoangdata.github.io/vdh-portfolio/#website","url":"https://vdh-hoangdata.github.io/vdh-portfolio/","publisher":{"@id":"https://vdh-hoangdata.github.io/vdh-portfolio/#person"}},{"@type":"WebPage","@id":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/#webpage","url":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/","name":"01. Marketing Campaign Performance | Self-Study | Vu Duc Hoang","inLanguage":"en","isPartOf":{"@id":"https://vdh-hoangdata.github.io/vdh-portfolio/#website"},"about":{"@id":"https://vdh-hoangdata.github.io/vdh-portfolio/#person"},"mainEntity":{"@id":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/#project"},"breadcrumb":{"@id":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/#breadcrumbs"}},{"@type":"CreativeWork","@id":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/#project","url":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/","name":"01. Marketing Campaign Performance Analysis","description":"Self-Study 01: End-to-end analysis of 500 marketing campaigns using Python, T-SQL (20 diagnostic queries), and a 3-page Power BI Balanced Scorecard.","inLanguage":"en","author":{"@id":"https://vdh-hoangdata.github.io/vdh-portfolio/#person"},"image":"https://vdh-hoangdata.github.io/vdh-portfolio/assets/images/social/self-study-marketing-campaign.png"},{"@type":"BreadcrumbList","@id":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vdh-hoangdata.github.io/vdh-portfolio/"},{"@type":"ListItem","position":2,"name":"Self-Study Analytics & Practice Projects","item":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/"},{"@type":"ListItem","position":3,"name":"01. Marketing Campaign Performance Analysis","item":"https://vdh-hoangdata.github.io/vdh-portfolio/projects/self-study/marketing-campaign-performance/"}]}]}</script>
+<!-- site:seo end -->
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <div id="header-placeholder">
+<!-- shared:header start -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../../../" class="nav-logo" aria-label="VH vdh.hoang.data portfolio home">
+      <span class="nav-logo-mark">VH</span>
+      vdh.hoang.data
+    </a>
+
+    <div class="nav-actions">
+      <label class="theme-control" hidden>
+        <span class="sr-only">Color theme</span>
+        <select id="theme-preference">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <button class="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <ul class="nav-links" id="primary-navigation">
+      <li><a href="../../../">Home</a></li>
+      <li><a href="../../../#projects">Projects</a></li>
+      <li><a href="../../../#about">About</a></li>
+      <li><a href="mailto:vdh.hoang.data@gmail.com">Contact</a></li>
+      <li>
+        <a href="https://github.com/vdh-hoangdata" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          GitHub ↗
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<!-- shared:header end -->
+</div>
+
+  <!-- ── Project Hero ───────────────────────────────────────── -->
+  <header class="project-hero">
+    <div class="container project-hero-content">
+      <div class="project-hero-eyebrow">
+        <a href="../../../">Home</a>
+        <span>/</span>
+        <a href="../../../#projects">Projects</a>
+        <span>/</span>
+        <a href="../">Self-Study</a>
+        <span>/</span>
+        <span>01 · Marketing Campaign</span>
+      </div>
+
+      <h1>01. Marketing Campaign<br>Performance Analysis</h1>
+
+      <p class="project-hero-desc">
+        End-to-end evaluation of 500 cross-channel marketing campaigns (Jan 2023 – Dec 2024, 41 fields),
+        combining Python formula recovery, a 6-step data quality audit, 20 diagnostic T-SQL queries, and
+        a 3-page Power BI Balanced Scorecard.
+      </p>
+
+      <div class="project-meta-row">
+        <div class="project-meta-item">
+          <span class="project-meta-label">Study</span>
+          <span class="project-meta-value">01 · Self-Study Series</span>
+        </div>
+        <div class="project-meta-item">
+          <span class="project-meta-label">Scope</span>
+          <span class="project-meta-value">500 Campaigns (2023–2024) · 41 Fields</span>
+        </div>
+        <div class="project-meta-item">
+          <span class="project-meta-label">Core Stack</span>
+          <span class="project-meta-value">Python · T-SQL (SSMS) · Power BI</span>
+        </div>
+        <div class="project-meta-item">
+          <span class="project-meta-label">Source Code</span>
+          <span class="project-meta-value"><a href="https://github.com/vdh-hoangdata/practice-01-marketing-campaign" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Project Content ────────────────────────────────────── -->
+  <main class="project-main" id="main-content" tabindex="-1">
+    <div class="container project-grid-layout">
+
+      <!-- Left Table of Contents (Sticky) -->
+      <aside class="project-sidebar">
+        <nav class="toc" aria-label="Table of Contents">
+          <p class="toc-heading">01 · Marketing Campaign</p>
+          <ul>
+            <li><a href="#study-01-overview">Overview &amp; Executive Summary</a></li>
+            <li><a href="#study-01-workflow">4-Stage Workflow &amp; Cleaning</a></li>
+            <li><a href="#study-01-glossary">Display Units &amp; KPI Glossary</a></li>
+            <li><a href="#study-01-results">BSC Analytical Results</a></li>
+            <li><a href="#study-01-actions">Risks &amp; Action Plan</a></li>
+            <li><a href="#study-01-powerbi">Power BI BSC Dashboards</a></li>
+            <li><a href="#study-01-sql">T-SQL Diagnostics (Q1–Q20)</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Right Main Content -->
+      <article class="project-article">
+<!-- case:reading-guide start -->
+<section class="case-summary" aria-labelledby="case-summary-title"><h2 id="case-summary-title">Case study at a glance</h2><dl><div><dt>Problem</dt><dd>Evaluate 500 cross-channel marketing campaigns (2023–2024) without falling into unweighted average or over-imputation traps.</dd></div><div><dt>Approach</dt><dd>Built a Python formula-recovery pipeline, 6-step data quality audit, 20 diagnostic T-SQL queries, and a 3-page Power BI BSC report.</dd></div><div><dt>Implementation</dt><dd>Tools and techniques: Balanced Scorecard, Python, Power BI (17 DAX), T-SQL (SSMS), Data Quality Audit.</dd></div><div><dt>Outcome</dt><dd>Separated Owned/CRM from Paid Media (596.31x vs 23.97x ROAS), uncovered Simpson&#x27;s Paradox in agencies, and scoped 29.7B VND for reallocation.</dd></div></dl></section>
+<!-- case:reading-guide end -->
+<!-- ══════════ STUDY 01: OVERVIEW & KPIS ══════════ -->
+        <section class="prose">
+          <span class="study-badge">Study 01 · Completed · Python · T-SQL · Power BI</span>
+          <h2 id="study-01-overview">01. Marketing Campaign Performance Analysis</h2>
+
+          <div class="project-card-tags" style="margin-bottom: 18px;">
+            <span class="tag-pill teal">Balanced Scorecard</span>
+            <span class="tag-pill blue">Python (Pandas / NumPy)</span>
+            <span class="tag-pill gold">Power BI (17 DAX Measures)</span>
+            <span class="tag-pill">SQL Server (T-SQL)</span>
+            <span class="tag-pill">Data Quality Audit</span>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <a href="https://github.com/vdh-hoangdata/practice-01-marketing-campaign" class="btn btn-outline" target="_blank" rel="noopener noreferrer" aria-label="View Study 01 source code on GitHub">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              GitHub Repository ↗
+            </a>
+          </div>
+
+          <p class="lead">
+            This first self-study evaluates <strong>500 marketing campaigns</strong> across
+            <strong>10 platforms</strong>, <strong>10 brands</strong>, and <strong>8 campaign managers</strong>
+            over a 24-month window (<code>Jan 2023 – Dec 2024</code>, 41 fields). The goal was not just to build charts,
+            but to practice senior-level analytical habits: defending data integrity against mechanical imputation,
+            avoiding unweighted average traps, and separating owned CRM channels from paid media.
+          </p>
+
+          <div class="kpi-strip" aria-label="Study 01 headline KPIs">
+            <div class="kpi-card">
+              <span class="kpi-label">Campaigns</span>
+              <span class="kpi-value">500</span>
+              <span class="kpi-sub">Deduped from 505 raw rows (0 duplicate IDs)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Spend</span>
+              <span class="kpi-value">98.78B VND</span>
+              <span class="kpi-sub">81.19% of 122.24B approved budget</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Revenue</span>
+              <span class="kpi-value">59.22T VND</span>
+              <span class="kpi-sub">Peak Nov 2024 (9.07T) · Low Feb 2024 (46.3B)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Weighted ROAS</span>
+              <span class="kpi-value">596.31x</span>
+              <span class="kpi-sub">Paid Media: 23.97x · Median: 18.40x</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Funnel Scale</span>
+              <span class="kpi-value">11.00% CTR</span>
+              <span class="kpi-sub">4.18B impressions · 24.27M conversions (5.28% CVR)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Unit Costs</span>
+              <span class="kpi-value">222 VND CPC</span>
+              <span class="kpi-sub">CPL: 6,032 VND · CPA: 4,223 VND</span>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Executive Conclusion: The Average Trap &amp; Paid Media Reallocation</strong>
+            System-wide Weighted ROAS reaches <strong>596.31x</strong>, yet Median ROAS is only <strong>18.40x</strong>
+            because Owned/CRM channels (<code>Email</code> &amp; <code>SMS</code>) generate <strong>96.8% of total revenue</strong>
+            (<code>57.32T</code>) on just <strong>20.7% of spend</strong> (<code>20.40B VND</code>). Across the 8 Paid Media
+            channels (<code>23.97x</code> ROAS), <strong>29.7B VND</strong> is concentrated in low-efficiency tiers
+            (<code>YouTube</code>, <code>Google Display</code>, <code>Programmatic</code> at <code>5.54x–8.39x</code>), while
+            <code>Google Search</code> (<code>46.53x</code>), <code>TikTok</code> (<code>42.52x</code>), and <code>Zalo</code>
+            (<code>35.31x</code>) outperform significantly.
+          </div>
+        </section>
+        <hr class="section-divider" />
+
+        <!-- ══════════ STUDY 01: WORKFLOW & DATA CLEANING ══════════ -->
+        <section class="prose">
+          <h2 id="study-01-workflow">4-Stage Analytical Workflow &amp; Data Quality Audit</h2>
+          <p>
+            Every stage was designed to hand off a verified, reproducible artifact to the next layer — ensuring
+            all Python, T-SQL, and Power BI DAX numbers reconcile to the exact same Single Source of Truth.
+          </p>
+
+          <div class="workflow-grid">
+            <div class="workflow-card">
+              <div class="workflow-card-head">
+                <span class="step-num">01</span>
+                <h3>Python EDA &amp; Data Cleaning</h3>
+              </div>
+              <p>Removed 5 duplicate <code>Campaign_ID</code> rows (<code>505 → 500</code>), collapsed label drift (47 <code>Platform</code> variants → 10, 21 <code>Status</code> → 6, 28 <code>Objective</code> → 8, 20 <code>Campaign_Manager</code> → 8), fixed 8 <code>CTR &gt; 50%</code> and 3 inverted <code>ROI_%</code> anomalies (e.g. <code>MKT-00192</code> from <code>-6,755.63%</code> to <code>+6,755.63%</code>), and recovered missing cells via source formulas.</p>
+            </div>
+            <div class="workflow-card">
+              <div class="workflow-card-head">
+                <span class="step-num">02</span>
+                <h3>6-Step Data Quality Audit</h3>
+              </div>
+              <p>Audited the self-cleaned dataset (<code>02_CLEANED_BY_ME</code>) against a reference cleaned file across primary keys, null preservation, categorical hygiene, and 12 KPI formula consistency checks.</p>
+            </div>
+            <div class="workflow-card">
+              <div class="workflow-card-head">
+                <span class="step-num">03</span>
+                <h3>T-SQL Diagnostics (Q1–Q20)</h3>
+              </div>
+              <p>Authored 20 SQL Server (SSMS) queries covering weighted KPIs, frequency rankings, <code>RANK() OVER</code> format leaders, <code>LAG() OVER</code> MoM% spend trends, and operational risk lists.</p>
+            </div>
+            <div class="workflow-card">
+              <div class="workflow-card-head">
+                <span class="step-num">04</span>
+                <h3>Power BI BSC Dashboard</h3>
+              </div>
+              <p>Built a 43-column analytical model with 17 DAX measures using non-blank intersection <code>DIVIDE</code> logic across Financial, Customer &amp; Funnel, and Process &amp; Ops views.</p>
+            </div>
+          </div>
+
+          <h3>Why Self-Cleaned (SSOT) Replaced the Reference File</h3>
+          <p>
+            Rather than accepting a pre-cleaned reference file at face value, a 6-step automated audit proved that
+            mechanical imputation (<code>0</code> and <code>median</code>) silently broke 142 KPI formula checks and
+            distorted executive reporting:
+          </p>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Audit Dimension</th>
+                  <th class="num">Self-Cleaned (SSOT)</th>
+                  <th class="num">Reference (Over-Imputed)</th>
+                  <th>Analytical Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Total Revenue (VND)</strong></td>
+                  <td class="num">59,218.8B (n=497)</td>
+                  <td class="num">56,633.6B (n=500)</td>
+                  <td>Reference under-reports <strong>2,585.2B VND (-4.56%)</strong> by filling <code>0</code> on 34 rows instead of recovering <code>Conversions × AOV</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Total Conversions</strong></td>
+                  <td class="num">24,273,562 (n=497)</td>
+                  <td class="num">21,205,475 (n=500)</td>
+                  <td><strong>3.07M conversions</strong> lost when missing cells were zero-filled instead of derived from <code>Revenue / AOV</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Median CPL (VND)</strong></td>
+                  <td class="num">60,656 VND (n=252)</td>
+                  <td class="num">448 VND (n=500)</td>
+                  <td><strong>135× distortion</strong> caused by assigning <code>CPL = 0</code> to 248 campaigns with <code>Leads = 0</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Max Budget Util %</strong></td>
+                  <td class="num">128.84%</td>
+                  <td class="num">664.40%</td>
+                  <td>Replacing true budgets with the global median inflated utilization over 660%.</td>
+                </tr>
+                <tr>
+                  <td><strong>KPI Formula Consistency</strong></td>
+                  <td class="num">0 mismatches</td>
+                  <td class="num">142 mismatches</td>
+                  <td>Reference broke 62 <code>Frequency</code>, 60 <code>Revenue</code>, and 20 <code>CPL</code> relationships; SSOT recorded 0 formula errors.</td>
+                </tr>
+                <tr>
+                  <td><strong>Categorical Hygiene</strong></td>
+                  <td class="num">8 Managers · 9 Agencies</td>
+                  <td class="num">20 Managers · Split In-house</td>
+                  <td>Trailing spaces, casing drift, and guessing 70 missing agencies as <code>In-House</code> fragmented <code>GROUP BY</code> results.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <hr class="section-divider" />
+
+        <!-- ══════════ STUDY 01: DISPLAY UNITS & KPI GLOSSARY ══════════ -->
+        <section class="prose">
+          <h2 id="study-01-glossary">Display Units &amp; KPI Glossary</h2>
+          <p>
+            To keep Power BI visuals readable at executive scale, large Vietnamese Dong (VND) and volume figures use
+            international auto-display abbreviations. Understanding these units and the weighted KPI formulas prevents
+            misreading dashboard totals.
+          </p>
+
+          <h3>1. Dashboard Display Units</h3>
+          <div class="unit-grid" aria-label="Power BI display unit guide">
+            <div class="unit-card">
+              <div class="unit-card-top">
+                <span class="unit-symbol">K</span>
+                <span class="unit-power">10³ · Thousand</span>
+              </div>
+              <h3>Nghìn (Thousands)</h3>
+              <p>Example: <code>6.03K</code> = <code>6,032 VND</code> (<code>Weighted CPL</code>).</p>
+            </div>
+            <div class="unit-card">
+              <div class="unit-card-top">
+                <span class="unit-symbol">M</span>
+                <span class="unit-power">10⁶ · Million</span>
+              </div>
+              <h3>Triệu (Millions)</h3>
+              <p>Example: <code>24.27M</code> = <code>24.27 million</code> Conversions.</p>
+            </div>
+            <div class="unit-card">
+              <div class="unit-card-top">
+                <span class="unit-symbol">bn</span>
+                <span class="unit-power">10⁹ · Billion</span>
+              </div>
+              <h3>Tỷ (Billions)</h3>
+              <p>Example: <code>98.78bn</code> = <code>98.78B VND</code> Spend; <code>4.18bn</code> Impressions.</p>
+            </div>
+            <div class="unit-card">
+              <div class="unit-card-top">
+                <span class="unit-symbol">T</span>
+                <span class="unit-power">10¹² · Trillion</span>
+              </div>
+              <h3>Nghìn tỷ (Trillions)</h3>
+              <p>Example: <code>59.22T</code> = <code>59,218.8B VND</code> Revenue.</p>
+            </div>
+          </div>
+          <p>
+            <strong>Multiplier Suffix (<code>x</code>):</strong> Used on ROAS (e.g., <code>18.40x</code> means
+            <code>18.40 VND</code> in attributed revenue generated for every <code>1 VND</code> of ad spend).
+          </p>
+
+          <h3>2.1. Volume Metrics (8 Core Measures)</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Power BI Measure</th>
+                  <th class="num">System Total</th>
+                  <th>Meaning &amp; Analytical Scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Total Campaigns</code></td>
+                  <td class="num">500</td>
+                  <td>Unique campaign count (<code>DISTINCTCOUNT</code> on <code>Campaign_ID</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>Total Budget</code></td>
+                  <td class="num">122.24bn</td>
+                  <td><code>122.24B VND</code> — initially approved campaign budgets.</td>
+                </tr>
+                <tr>
+                  <td><code>Total Spend</code></td>
+                  <td class="num">98.78bn</td>
+                  <td><code>98.78B VND</code> — actual advertising spend recorded.</td>
+                </tr>
+                <tr>
+                  <td><code>Total Revenue</code></td>
+                  <td class="num">59.22T</td>
+                  <td><code>59,218.8B VND</code> — attributed campaign revenue (note: revenue ≠ net profit).</td>
+                </tr>
+                <tr>
+                  <td><code>Total Impressions</code></td>
+                  <td class="num">4.18bn</td>
+                  <td><code>4.18 billion</code> ad impressions (includes repeat views per user).</td>
+                </tr>
+                <tr>
+                  <td><code>Total Clicks</code></td>
+                  <td class="num">460.18M</td>
+                  <td><code>460.18 million</code> ad clicks across all channels.</td>
+                </tr>
+                <tr>
+                  <td><code>Total Leads</code></td>
+                  <td class="num">8.79M</td>
+                  <td><code>8.79 million</code> leads/signups captured across 253 lead-generating campaigns.</td>
+                </tr>
+                <tr>
+                  <td><code>Total Conversions</code></td>
+                  <td class="num">24.27M</td>
+                  <td><code>24.27 million</code> completed target actions (orders, app installs, goal completions).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2.2. Weighted &amp; Robust Efficiency KPIs (9 Measures)</h3>
+          <div class="callout teal">
+            <strong>Why Weighted Ratios (<code>SUM / SUM</code>) Instead of Simple <code>AVG</code>?</strong>
+            Averaging pre-computed row ratios severely distorts reality: a <code>5M VND</code> campaign at
+            <code>16,000x</code> ROAS and a <code>300M VND</code> campaign at <code>5x</code> would average to
+            <code>8,002x</code>. Weighted measures compute <code>SUM(Numerator) / SUM(Denominator)</code> strictly
+            over matching non-blank intersections (excluding the 11 rows missing partial financial fields from mismatched
+            denominators).
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Power BI Measure</th>
+                  <th class="num">System Value</th>
+                  <th>Formula &amp; Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Budget Util %</code></td>
+                  <td class="num">81.19%</td>
+                  <td><code>SUM(Spend) / SUM(Budget)</code> on rows with both fields present (<code>&gt;100%</code> = over-budget).</td>
+                </tr>
+                <tr>
+                  <td><code>Weighted ROAS</code></td>
+                  <td class="num">596.31x</td>
+                  <td><code>SUM(Revenue) / SUM(Spend)</code> on valid intersection — heavily skewed upward by Email/SMS.</td>
+                </tr>
+                <tr>
+                  <td><code>Median ROAS</code></td>
+                  <td class="num">18.40x</td>
+                  <td>50th percentile ROAS across 500 campaigns; paired with Weighted ROAS to expose extreme right-skew.</td>
+                </tr>
+                <tr>
+                  <td><code>Weighted ROI %</code></td>
+                  <td class="num">Deep-dive</td>
+                  <td><code>(Revenue − Spend) / Spend</code> — ad-spend return proxy (used for loss/anomaly diagnostics).</td>
+                </tr>
+                <tr>
+                  <td><code>Weighted CTR %</code></td>
+                  <td class="num">11.00%</td>
+                  <td><code>Total Clicks / Total Impressions</code> — overall click-through engagement rate.</td>
+                </tr>
+                <tr>
+                  <td><code>Weighted Conv Rate %</code></td>
+                  <td class="num">5.28%</td>
+                  <td><code>SUM(Conversions) / SUM(Clicks)</code> — post-click conversion efficiency.</td>
+                </tr>
+                <tr>
+                  <td><code>Weighted CPC</code></td>
+                  <td class="num">222 VND</td>
+                  <td><code>SUM(Spend) / SUM(Clicks)</code> — average cost per click (paid media spans <code>1,236–4,471 VND</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>Weighted CPL</code></td>
+                  <td class="num">6,032 VND</td>
+                  <td><code>SUM(Spend) / SUM(Leads)</code> computed <strong>strictly on the 253 campaigns with <code>Leads &gt; 0</code></strong>.</td>
+                </tr>
+                <tr>
+                  <td><code>Weighted CPA</code></td>
+                  <td class="num">4,223 VND</td>
+                  <td><code>SUM(Spend) / SUM(Conversions)</code> — average cost per completed conversion.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout blue">
+            <strong>Why is Weighted CPA (4,223 VND) Cheaper Than Weighted CPL (6,032 VND)?</strong>
+            Of the 500 campaigns, <strong>247 have <code>Leads = 0</code></strong> (optimizing directly for purchases or
+            app installs without a lead-capture step). In particular, <code>Email</code> and <code>SMS</code> deliver
+            <strong>23.52M Conversions</strong> versus <strong>7.93M Leads</strong> — making the total
+            <code>Conversions</code> denominator (<code>24.27M</code>) nearly 3× larger than <code>Leads</code>
+            (<code>8.79M</code>), which pushes overall CPA below CPL.
+          </div>
+        </section>
+        <hr class="section-divider" />
+
+        <!-- ══════════ STUDY 01: BSC ANALYTICAL RESULTS ══════════ -->
+        <section class="prose">
+          <h2 id="study-01-results">Balanced Scorecard Analytical Results</h2>
+          <p>
+            Evaluating performance through the three Balanced Scorecard perspectives uncovers channel stratification,
+            seasonal spikes, and a classic Simpson's Paradox in agency rankings.
+          </p>
+
+          <h3>3.1. Financial Perspective</h3>
+          <ul>
+            <li><strong>Extreme Right-Skew (82 Super-Outliers):</strong> Exactly <code>82</code> campaigns exceed <code>500x</code> ROAS, and <strong>100% belong to Email (49) and SMS (33)</strong>. Separating Owned CRM from Paid Media is mandatory before judging paid acquisition efficiency.</li>
+            <li><strong>Monthly Spend Stability vs. Revenue Spikes:</strong> Monthly spend remains steady between <code>2.95B</code> and <code>5.73B VND</code>, yet revenue surges in peak promo/CRM windows — peaking in <code>2024-11</code> (<code>9.07T VND</code>) and bottoming out in <code>2024-02</code> (<code>46.3B VND</code>).</li>
+            <li><strong>Brand Concentration:</strong> <code>HealthPlus</code> (<code>9.85T VND</code>) and <code>MotorVN</code> (<code>9.33T VND</code>) generate nearly one-third of all 10-brand revenue, while <code>UrbanHome</code> and <code>TechNova</code> trail at <code>3.61T VND</code> each.</li>
+          </ul>
+
+          <h3>3.2. Customer &amp; Funnel Perspective (10-Platform Breakdown)</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Channel Group</th>
+                  <th class="num">Campaigns</th>
+                  <th class="num">Spend (B)</th>
+                  <th class="num">CTR %</th>
+                  <th class="num">CPC (VND)</th>
+                  <th class="num">CPL (VND)</th>
+                  <th class="num">Conv %</th>
+                  <th class="num">CPA (VND)</th>
+                  <th class="num">ROAS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Email</strong></td>
+                  <td><span class="tbl-pill crm">Owned / CRM</span></td>
+                  <td class="num">52</td>
+                  <td class="num">10.33</td>
+                  <td class="num">22.58%</td>
+                  <td class="num">35</td>
+                  <td class="num">996</td>
+                  <td class="num">6.27%</td>
+                  <td class="num">557</td>
+                  <td class="num"><strong>4,423.58x</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>SMS</strong></td>
+                  <td><span class="tbl-pill crm">Owned / CRM</span></td>
+                  <td class="num">50</td>
+                  <td class="num">10.07</td>
+                  <td class="num">12.22%</td>
+                  <td class="num">87</td>
+                  <td class="num">1,881</td>
+                  <td class="num">3.48%</td>
+                  <td class="num">2,506</td>
+                  <td class="num"><strong>1,102.79x</strong></td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>Google Search</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">55</td>
+                  <td class="num">9.94</td>
+                  <td class="num">4.63%</td>
+                  <td class="num">2,281</td>
+                  <td class="num">46,175</td>
+                  <td class="num">4.24%</td>
+                  <td class="num">53,741</td>
+                  <td class="num"><strong>46.53x</strong></td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>TikTok</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">48</td>
+                  <td class="num">10.31</td>
+                  <td class="num">3.13%</td>
+                  <td class="num">1,298</td>
+                  <td class="num">27,883</td>
+                  <td class="num">2.27%</td>
+                  <td class="num">57,164</td>
+                  <td class="num"><strong>42.52x</strong></td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>Zalo</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">49</td>
+                  <td class="num">9.32</td>
+                  <td class="num">2.98%</td>
+                  <td class="num">1,236</td>
+                  <td class="num">23,045</td>
+                  <td class="num">1.91%</td>
+                  <td class="num">64,482</td>
+                  <td class="num"><strong>35.31x</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Facebook</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">48</td>
+                  <td class="num">9.20</td>
+                  <td class="num">2.36%</td>
+                  <td class="num">2,506</td>
+                  <td class="num">60,900</td>
+                  <td class="num">2.35%</td>
+                  <td class="num">106,563</td>
+                  <td class="num">25.77x</td>
+                </tr>
+                <tr>
+                  <td><strong>Instagram</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">51</td>
+                  <td class="num">9.91</td>
+                  <td class="num">2.57%</td>
+                  <td class="num">3,199</td>
+                  <td class="num">84,349</td>
+                  <td class="num">2.00%</td>
+                  <td class="num">160,781</td>
+                  <td class="num">18.29x</td>
+                </tr>
+                <tr>
+                  <td><strong>YouTube</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">53</td>
+                  <td class="num">11.13</td>
+                  <td class="num">1.24%</td>
+                  <td class="num">4,419</td>
+                  <td class="num">107,408</td>
+                  <td class="num">1.64%</td>
+                  <td class="num">270,323</td>
+                  <td class="num">8.39x</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Display</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">52</td>
+                  <td class="num">10.24</td>
+                  <td class="num">0.61%</td>
+                  <td class="num">4,471</td>
+                  <td class="num">78,031</td>
+                  <td class="num">1.32%</td>
+                  <td class="num">335,653</td>
+                  <td class="num">8.38x</td>
+                </tr>
+                <tr>
+                  <td><strong>Programmatic</strong></td>
+                  <td><span class="tbl-pill paid">Paid Media</span></td>
+                  <td class="num">42</td>
+                  <td class="num">8.33</td>
+                  <td class="num">0.49%</td>
+                  <td class="num">4,409</td>
+                  <td class="num">112,068</td>
+                  <td class="num">0.85%</td>
+                  <td class="num">519,895</td>
+                  <td class="num">5.54x</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Three Distinct Channel Tiers:</strong> Tier 1 (<code>Email</code>, <code>SMS</code>) achieves <code>12–23%</code> CTR at <code>35–87 VND</code> CPC; Tier 2 (<code>Google Search</code>, <code>TikTok</code>, <code>Zalo</code>) leads Paid Media at <code>35.3x–46.5x</code> ROAS; Tier 3 (<code>YouTube</code>, <code>Google Display</code>, <code>Programmatic</code>) incurs the highest CPC (<code>~4,400 VND</code>), lowest CVR (<code>0.85%–1.64%</code>), and weakest ROAS (<code>5.54x–8.39x</code>) — yet <code>YouTube</code> receives the system's largest spend (<code>11.13B VND</code>).</li>
+            <li><strong>Audience &amp; Geography:</strong> <code>Premium Subscribers</code> (<code>3.85M</code>) and <code>Luxury Shoppers</code> (<code>3.80M</code>) drive &gt;6× the conversions of <code>SME Business Owners</code> (<code>0.58M</code>). By city, <code>Hai Phong</code> runs the highest campaign volume (<code>103</code>, <code>20.6%</code>), while <code>Hanoi</code> generates the highest revenue (<code>13.01T VND</code> across <code>90</code> campaigns).</li>
+          </ul>
+
+          <h3>3.3. Process &amp; Operations Perspective (Simpson's Paradox in Agency Ranking)</h3>
+          <p>
+            Evaluating agencies on blended data places <strong>Publicis Vietnam</strong> at #1 (<code>1,094.94x</code>)
+            and <strong>Leo Burnett</strong> near the bottom (<code>349.09x</code>). However, once <code>Email</code>
+            and <code>SMS</code> are filtered out to compare pure Paid Media execution, rankings invert completely:
+            <strong>Leo Burnett</strong> becomes the #1 paid performer (<code>41.24x</code> ROAS, <code>83,031 VND</code>
+            CPA), while <strong>Dentsu Vietnam</strong> ranks lowest (<code>12.54x</code> ROAS, <code>197,499 VND</code> CPA).
+          </p>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Agency</th>
+                  <th class="num">Campaigns (Email/SMS)</th>
+                  <th class="num">Blended ROAS (All)</th>
+                  <th class="num">Paid-Only ROAS</th>
+                  <th class="num">Paid CPA (VND)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>Leo Burnett</strong></td>
+                  <td class="num">60 (11)</td>
+                  <td class="num">349.09x</td>
+                  <td class="num"><strong>41.24x</strong></td>
+                  <td class="num">83,031</td>
+                </tr>
+                <tr>
+                  <td><strong>Unknown</strong></td>
+                  <td class="num">70 (16)</td>
+                  <td class="num">754.05x</td>
+                  <td class="num">26.79x</td>
+                  <td class="num">86,643</td>
+                </tr>
+                <tr>
+                  <td><strong>In-house</strong></td>
+                  <td class="num">63 (15)</td>
+                  <td class="num">617.04x</td>
+                  <td class="num">24.06x</td>
+                  <td class="num">103,352</td>
+                </tr>
+                <tr>
+                  <td><strong>TBWA Vietnam</strong></td>
+                  <td class="num">56 (11)</td>
+                  <td class="num">312.97x</td>
+                  <td class="num">24.01x</td>
+                  <td class="num">91,660</td>
+                </tr>
+                <tr>
+                  <td><strong>Publicis Vietnam</strong></td>
+                  <td class="num">48 (13)</td>
+                  <td class="num">1,094.94x</td>
+                  <td class="num">23.37x</td>
+                  <td class="num">100,084</td>
+                </tr>
+                <tr>
+                  <td><strong>Wunderman Thompson</strong></td>
+                  <td class="num">53 (11)</td>
+                  <td class="num">337.61x</td>
+                  <td class="num">22.23x</td>
+                  <td class="num">89,488</td>
+                </tr>
+                <tr>
+                  <td><strong>Ogilvy VN</strong></td>
+                  <td class="num">56 (10)</td>
+                  <td class="num">655.30x</td>
+                  <td class="num">22.08x</td>
+                  <td class="num">126,512</td>
+                </tr>
+                <tr>
+                  <td><strong>MullenLowe</strong></td>
+                  <td class="num">55 (7)</td>
+                  <td class="num">607.45x</td>
+                  <td class="num">17.40x</td>
+                  <td class="num">160,710</td>
+                </tr>
+                <tr>
+                  <td><strong>Dentsu Vietnam</strong></td>
+                  <td class="num">39 (8)</td>
+                  <td class="num">455.84x</td>
+                  <td class="num">12.54x</td>
+                  <td class="num">197,499</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Manager Workload &amp; Paid CPL Spread:</strong> Operations are concentrated under
+            <code>Lê Quốc Tuấn</code> (<code>83</code> campaigns, <code>15.78B VND</code>) and
+            <code>Trần Thu Hà</code> (<code>70</code> campaigns, <code>14.51B VND</code>). On paid acquisition, lead
+            generation costs on <code>Programmatic</code> (<code>112,068 VND</code>) and <code>YouTube</code>
+            (<code>107,408 VND</code>) are 4–5× more expensive than <code>Zalo</code> (<code>23,045 VND</code>) and
+            <code>TikTok</code> (<code>27,883 VND</code>).
+          </p>
+        </section>
+        <hr class="section-divider" />
+
+        <!-- ══════════ STUDY 01: RISKS & ACTION PLAN ══════════ -->
+        <section class="prose">
+          <h2 id="study-01-actions">Operational Risks &amp; Prioritized Action Plan</h2>
+          <ul>
+            <li><strong>18 Loss-Making &amp; 27 Over-Budget Campaigns:</strong> Losses cluster in <code>Programmatic</code>, <code>Google Display</code>, and <code>YouTube</code> (worst case: <code>MKT-00057</code> at <code>0.05x</code> ROAS, losing <code>198M VND</code>). Peak budget overrun hits <code>128.84%</code> on <code>MKT-00284</code>.</li>
+            <li><strong>Status Tracking Anomaly (55 Draft / Pending / Cancelled Rows):</strong> These non-live statuses still record <code>11.60B VND</code> in spend. A sensitivity check restricted to the <code>445</code> <code>Completed / Active / Paused</code> campaigns yields <code>87.18B VND</code> spend and <code>588.57x</code> ROAS — requiring tracking/workflow cleanup.</li>
+            <li><strong>Intentional Missingness &amp; Intersection Safety:</strong> Both SQL and DAX filters isolate valid non-null intersections across the <code>11</code> incomplete financial rows and keep the <code>70</code> <code>Agency = Unknown</code> records separate from <code>In-house</code>.</li>
+          </ul>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Recommended Action</th>
+                  <th>Quantitative Basis</th>
+                  <th>Expected Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tbl-pill p1">P1</span></td>
+                  <td><strong>Reallocate 20–30% of budget</strong> from Display, Programmatic &amp; YouTube to Google Search, TikTok &amp; Zalo</td>
+                  <td><code>29.7B VND</code> currently spends at <code>5.54x–8.39x</code> ROAS vs. <code>35.3x–46.5x</code> on Search/TikTok/Zalo</td>
+                  <td>Directly increases Paid Media ROAS and lowers blended CPL.</td>
+                </tr>
+                <tr>
+                  <td><span class="tbl-pill p1">P1</span></td>
+                  <td><strong>Evaluate Agencies &amp; Managers on Paid-Only KPIs</strong> (strip Email/SMS from blended scorecards)</td>
+                  <td>Paid-only filtering flips rankings completely (Leo Burnett #1 at <code>41.24x</code>)</td>
+                  <td>Fair KPI benchmarking; avoids rewarding channel mix luck.</td>
+                </tr>
+                <tr>
+                  <td><span class="tbl-pill p2">P2</span></td>
+                  <td><strong>Enforce &gt;100% budget cap alerts</strong> and automated stop-loss reviews for <code>ROAS &lt; 1</code></td>
+                  <td><code>27</code> over-budget campaigns (max <code>128.84%</code>) and <code>18</code> loss-making campaigns</td>
+                  <td>Tighter spend governance and reduced ad waste.</td>
+                </tr>
+                <tr>
+                  <td><span class="tbl-pill p2">P2</span></td>
+                  <td><strong>Audit Status governance</strong> (<code>Draft/Cancelled</code> spend) and <code>11</code> incomplete financial rows</td>
+                  <td><code>55</code> non-live status rows hold <code>11.60B VND</code> in spend</td>
+                  <td>Higher executive reporting reliability and auditability.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <hr class="section-divider" />
+
+        <!-- ══════════ STUDY 01: POWER BI DASHBOARDS ══════════ -->
+        <section class="prose">
+          <h2 id="study-01-powerbi">Power BI Balanced Scorecard (BSC) Dashboards</h2>
+          <p>
+            The interactive Power BI report translates the verified dataset into three Balanced Scorecard perspectives
+            powered by <strong>17 DAX measures</strong> and cross-filtering slicers (<code>Year</code>, <code>Platform</code>,
+            <code>Objective</code>, <code>Agency</code>, <code>Status</code>) so stakeholders can isolate Paid Media
+            or live campaign statuses in one click.
+          </p>
+
+          <figure class="img-zoom-wrap fade-in">
+            <a class="image-link" href="../../../assets/images/self-study/marketing-campaign-performance/bsc1-finance.webp" target="_blank" rel="noopener noreferrer" aria-label="View full size: BSC1 Financial Overview Dashboard">
+              <img src="../../../assets/images/self-study/marketing-campaign-performance/bsc1-finance.webp" alt="Power BI BSC1 Financial Overview dashboard showing 98.78bn Spend, 59.22T Revenue, 596.31 Weighted ROAS, 18.40x Median ROAS, monthly revenue spikes and top revenue brands" width="1297" height="732" loading="lazy" decoding="async" />
+              <span class="image-link-hint">View full size ↗</span>
+            </a>
+            <figcaption>
+              <strong>1. BSC1 · Financial Overview:</strong> Tracks budget execution (<code>81.19%</code>), exposes the 32× gap between Weighted ROAS (<code>596.31x</code>) and Median ROAS (<code>18.40x</code>), and highlights brand revenue concentration led by <code>HealthPlus</code> (<code>9.85T</code>) and <code>MotorVN</code> (<code>9.33T</code>).
+            </figcaption>
+          </figure>
+
+          <figure class="img-zoom-wrap fade-in">
+            <a class="image-link" href="../../../assets/images/self-study/marketing-campaign-performance/bsc2-customer-funnel.webp" target="_blank" rel="noopener noreferrer" aria-label="View full size: BSC2 Customer and Funnel Dashboard">
+              <img src="../../../assets/images/self-study/marketing-campaign-performance/bsc2-customer-funnel.webp" alt="Power BI BSC2 Customer and Funnel dashboard showing 4.18bn Impressions, 11.00% CTR, 24.27M Conversions, platform CTR tiers, target audience conversions and CPC vs Conv Rate scatter" width="1447" height="797" loading="lazy" decoding="async" />
+              <span class="image-link-hint">View full size ↗</span>
+            </a>
+            <figcaption>
+              <strong>2. BSC2 · Customer &amp; Funnel:</strong> Maps 3 platform CTR tiers, highlights top-converting segments (<code>Premium Subscribers 3.85M</code>, <code>Luxury Shoppers 3.80M</code>), and plots <code>CPC vs Conv Rate %</code> to surface high-efficiency paid winners vs overspent display/video channels.
+            </figcaption>
+          </figure>
+
+          <figure class="img-zoom-wrap fade-in">
+            <a class="image-link" href="../../../assets/images/self-study/marketing-campaign-performance/bsc3-process-ops.webp" target="_blank" rel="noopener noreferrer" aria-label="View full size: BSC3 Process and Operations Dashboard">
+              <img src="../../../assets/images/self-study/marketing-campaign-performance/bsc3-process-ops.webp" alt="Power BI BSC3 Process and Operations dashboard showing 500 Campaigns, 221.70 CPC, 6.03K CPL, 4.22K CPA, CPL by Platform, ROAS by Agency and Spend by Campaign Manager" width="1445" height="797" loading="lazy" decoding="async" />
+              <span class="image-link-hint">View full size ↗</span>
+            </a>
+            <figcaption>
+              <strong>3. BSC3 · Process &amp; Operations:</strong> Benchmarks unit economics across channels (<code>Zalo 23K CPL</code> vs <code>Programmatic 112K</code> and <code>YouTube 107K</code>), agency ROAS, and operational workload across the 8 campaign managers.
+            </figcaption>
+          </figure>
+        </section>
+        <hr class="section-divider" />
+
+        <!-- ══════════ STUDY 01: T-SQL DIAGNOSTICS ══════════ -->
+        <section class="prose">
+          <h2 id="study-01-sql">Diagnostic T-SQL Analysis (20 Queries · SSMS)</h2>
+          <p>
+            After importing the audited dataset into SQL Server (<code>dbo.marketing_campaigns</code>), I structured
+            <strong>20 diagnostic queries</strong> across 5 operational modules:
+          </p>
+          <ul>
+            <li><strong>Q1–Q3 (Overview &amp; Hygiene):</strong> Weighted portfolio KPIs, duplicate/null auditing, and spend leakage across <code>Status</code> buckets.</li>
+            <li><strong>Q4–Q7 (Frequency &amp; Volume):</strong> Campaign volume and ROAS by <code>Campaign_Manager</code>, <code>Target_City</code>, <code>Brand</code>, <code>Vertical</code>, <code>Target_Audience</code>, and recurring campaign names.</li>
+            <li><strong>Q8–Q11 (Channel &amp; Creative Performance):</strong> Owned/CRM vs Paid Media segmentation, Paid Media ranking, objective alignment, and top 2 <code>Ad_Format</code> leaders per platform using <code>RANK() OVER</code>.</li>
+            <li><strong>Q12–Q14 (Time &amp; Seasonality):</strong> Monthly spend growth (MoM%) via <code>LAG() OVER</code>, peak seasons, and holiday vs non-holiday comparisons.</li>
+            <li><strong>Q15–Q20 (Risk &amp; Outliers):</strong> Agency benchmarking, competitor intensity impact, over-budget campaigns (<code>&gt;100%</code>), loss-making campaigns (<code>ROAS &lt; 1</code>), extreme <code>ROAS &gt; 500x</code> outliers, and missing-financial audit lists.</li>
+          </ul>
+
+          <div class="code-block" tabindex="0" role="region" aria-label="Scrollable T-SQL diagnostic excerpt"><span class="code-label">marketing_campaign_analysis.sql — Q8 &amp; Q12 Excerpt (SSMS)</span><span class="cm">-- Q8: Segment Owned/CRM vs Paid Media with intersection-safe weighted KPIs</span>
+;<span class="kw">WITH</span> tagged <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> *,
+        <span class="kw">CASE</span>
+            <span class="kw">WHEN</span> Platform <span class="kw">IN</span> (<span class="str">'Email'</span>, <span class="str">'SMS'</span>) <span class="kw">THEN</span> <span class="str">'Owned / CRM'</span>
+            <span class="kw">ELSE</span> <span class="str">'Paid Media'</span>
+        <span class="kw">END AS</span> channel_group
+    <span class="kw">FROM</span> dbo.marketing_campaigns
+)
+<span class="kw">SELECT</span>
+    channel_group,
+    Platform,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> campaigns,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(<span class="kw">CAST</span>(Spend_VND <span class="kw">AS FLOAT</span>)), 0) <span class="kw">AS</span> total_spend_vnd,
+    <span class="fn">ROUND</span>(1.0 * <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Spend_VND <span class="kw">IS NOT NULL AND</span> Leads &gt; 0 <span class="kw">THEN CAST</span>(Spend_VND <span class="kw">AS FLOAT</span>) <span class="kw">END</span>)
+        / <span class="fn">NULLIF</span>(<span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Spend_VND <span class="kw">IS NOT NULL AND</span> Leads &gt; 0 <span class="kw">THEN CAST</span>(Leads <span class="kw">AS BIGINT</span>) <span class="kw">END</span>), 0), 0) <span class="kw">AS</span> weighted_cpl_vnd,
+    <span class="fn">ROUND</span>(1.0 * <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Spend_VND <span class="kw">IS NOT NULL AND</span> Revenue_VND <span class="kw">IS NOT NULL THEN CAST</span>(Revenue_VND <span class="kw">AS FLOAT</span>) <span class="kw">END</span>)
+        / <span class="fn">NULLIF</span>(<span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Spend_VND <span class="kw">IS NOT NULL AND</span> Revenue_VND <span class="kw">IS NOT NULL THEN CAST</span>(Spend_VND <span class="kw">AS FLOAT</span>) <span class="kw">END</span>), 0), 2) <span class="kw">AS</span> weighted_roas
+<span class="kw">FROM</span> tagged
+<span class="kw">GROUP BY</span> channel_group, Platform
+<span class="kw">ORDER BY</span> channel_group, weighted_roas <span class="kw">DESC</span>;
+
+<span class="cm">-- Q12: Monthly Spend MoM% using LAG() window function</span>
+;<span class="kw">WITH</span> monthly <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> <span class="fn">CONVERT</span>(CHAR(7), <span class="kw">CAST</span>(Start_Date <span class="kw">AS DATE</span>), 120) <span class="kw">AS</span> year_month,
+           <span class="fn">ROUND</span>(<span class="fn">SUM</span>(<span class="kw">CAST</span>(Spend_VND <span class="kw">AS FLOAT</span>)), 0) <span class="kw">AS</span> total_spend_vnd,
+           <span class="fn">ROUND</span>(<span class="fn">SUM</span>(<span class="kw">CAST</span>(Revenue_VND <span class="kw">AS FLOAT</span>)), 0) <span class="kw">AS</span> total_revenue_vnd
+    <span class="kw">FROM</span> dbo.marketing_campaigns
+    <span class="kw">GROUP BY</span> <span class="fn">CONVERT</span>(CHAR(7), <span class="kw">CAST</span>(Start_Date <span class="kw">AS DATE</span>), 120)
+)
+<span class="kw">SELECT</span> year_month, total_spend_vnd,
+       <span class="fn">ROUND</span>(100.0 * (total_spend_vnd - <span class="fn">LAG</span>(total_spend_vnd) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> year_month))
+           / <span class="fn">NULLIF</span>(<span class="fn">LAG</span>(total_spend_vnd) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> year_month), 0), 2) <span class="kw">AS</span> spend_mom_pct,
+       total_revenue_vnd
+<span class="kw">FROM</span> monthly
+<span class="kw">ORDER BY</span> year_month;</div>
+        </section>
+        <hr class="section-divider" />
+
+        <nav class="project-nav" aria-label="Project navigation">
+          <a href="../" class="project-nav-link">← All Self-Study Projects</a>
+          <a href="../email-crm-marketing/" class="project-nav-link">Next: 02 · Email &amp; CRM Marketing →</a>
+        </nav>
+
+      </article>
+
+    </div>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <div id="footer-placeholder">
+<!-- shared:footer start -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-logo">// Vu Duc Hoang</span>
+      <span class="footer-copy">© <span id="current-year">2026</span> · Data Analytics · Data Engineering · Python Automation</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/vdh-hoangdata" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/duc-hoang-vu-data/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a href="mailto:vdh.hoang.data@gmail.com" aria-label="Email">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20 4H4c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2v.511l-8 6.223-8-6.222V6h16zM4 18V9.044l7.386 5.745a.994.994 0 001.228 0L20 9.044 20.002 18H4z"/>
+        </svg>
+        Email
+      </a>
+    </div>
+  </div>
+</footer>
+<!-- shared:footer end -->
+</div>
+</body>
+</html>
